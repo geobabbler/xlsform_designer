@@ -1,0 +1,51 @@
+{
+  "name": "form-designer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Electron XLSForm drag-and-drop designer",
+  "workspaces": [
+    "apps/desktop/main",
+    "apps/desktop/renderer",
+    "packages/core",
+    "packages/io"
+  ],
+  "scripts": {
+    "dev": "concurrently -n CORE,IO,MAIN,RENDERER,ELECTRON -c cyan,green,yellow,magenta,white \"npm run dev -w packages/core\" \"npm run dev -w packages/io\" \"npm run dev -w apps/desktop/main\" \"npm run dev -w apps/desktop/renderer\" \"npm run dev:electron\"",
+    "dev:electron": "wait-on tcp:5173 file:apps/desktop/main/dist/main.js && set ELECTRON_RUN_AS_NODE=&& electronmon apps/desktop/main/dist/main.js",
+    "build": "npm run build -w packages/core && npm run build -w packages/io && npm run build -w apps/desktop/main && npm run build -w apps/desktop/renderer",
+    "typecheck": "npm run typecheck -ws",
+    "test": "npm run test -ws --if-present",
+    "test:e2e": "npm run build && set ELECTRON_RUN_AS_NODE=&& playwright test",
+    "package:win": "npm run build && electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2",
+    "concurrently": "^9.2.1",
+    "electron": "^36.4.0",
+    "electron-builder": "^26.0.12",
+    "electronmon": "^2.0.3",
+    "playwright": "^1.54.2",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.cercana.formdesigner",
+    "productName": "Cercana Form Designer",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "apps/desktop/main/dist/**/*",
+      "apps/desktop/renderer/dist/**/*",
+      "node_modules/**/*",
+      "packages/core/dist/**/*",
+      "packages/io/dist/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "apps/desktop/main/dist/main.js"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

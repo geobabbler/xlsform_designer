@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+*.log
+*.tmp
+apps/desktop/renderer/dist/
+apps/desktop/main/dist/
+packages/*/dist/
